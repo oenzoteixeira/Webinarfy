@@ -42,13 +42,13 @@ def layout(slug, title, description, body):
 <header class="masthead">{'<a class="announcement" href="#por-dentro">Conheça a Webinarfy por dentro →</a>' if slug == 'index' else ''}<div class="navbar">
 <a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
 <button class="menu" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false">{icon("menu")}</button>
-<nav id="navigation" aria-label="Principal">{nav(slug)}</nav>
+<nav id="navigation" aria-label="Principal">{nav(slug)}<a href="./#precos">Preços</a></nav>
 {link("Ver demo", DEMO, "button nav-cta")}
 </div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap footer-grid"><div><a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
 <p>Uma plataforma para planejar webinars e acompanhar resultados.</p></div>
-<nav aria-label="Rodapé">{nav(slug)}</nav><div>{link("Dashboard de teste", DEMO, "text-link")}</div>
+<nav aria-label="Rodapé">{nav(slug)}<a href="./#precos">Preços</a></nav><div>{link("Dashboard de teste", DEMO, "text-link")}</div>
 </div><div class="wrap footer-base">© 2026 Webinarfy</div></footer>
 </body></html>'''
 
@@ -183,6 +183,23 @@ integrations = subhero("Integrações", "Integrações da Webinarfy.", "Catálog
 </section>
 {cta()}"""
 
+def pricing_section():
+    plans = [
+        ("Essencial", 99, "Para quem está organizando os primeiros webinars.", ["Páginas de inscrição", "Gestão de webinars", "Indicadores de audiência"]),
+        ("Profissional", 249, "Para quem realiza webinars com frequência.", ["Recursos do Essencial", "Fluxos de campanha", "Relatórios de conversão"]),
+        ("Equipe", 499, "Para operações com vários eventos.", ["Recursos do Profissional", "Organização de múltiplos eventos", "Visão geral dos resultados"]),
+    ]
+    cards_html = "".join(f"""<article class="price-card{' featured' if name == 'Profissional' else ''}">
+      <h3>{name}</h3><p>{description}</p>
+      <div class="price-value"><strong>R$ {price}</strong><span> / mês</span></div>
+      <ul>{"".join(f'<li>{icon("check")}{feature}</li>' for feature in features)}</ul>
+      {link("Explorar demonstração", DEMO, "button price-button")}
+    </article>""" for name, price, description, features in plans)
+    return f"""<section class="section pricing-section" id="precos" aria-labelledby="pricing-title"><div class="wrap">
+      <div class="section-heading"><h2 id="pricing-title">Planos e preços</h2><p>Valores e recursos ilustrativos para esta demonstração.</p></div>
+      <div class="price-grid">{cards_html}</div>
+    </div></section>"""
+
 home = f'''<section class="reference-hero" data-layout="0">
 <div class="reference-intro"><h1>Transforme seus webinars em<br>novas oportunidades</h1>
 <p>Organize inscrições, campanhas e resultados em um só lugar.<br>Acompanhe a jornada do público da primeira visita à venda.</p>
@@ -206,7 +223,7 @@ home = f'''<section class="reference-hero" data-layout="0">
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
 <section class="section wrap"><div class="section-heading"><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
 <section class="section process"><div class="wrap process-grid"><div class="section-heading"><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
+{example_carousel()}{pricing_section()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
 <section class="section wrap">{dashboard_preview()}</section>
