@@ -36,9 +36,9 @@ def layout(slug, title, description, body):
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/lucide.js"></script><script defer src="site.js"></script>
 </head>
-<body>
+<body class="{'agent-layout' if slug == 'index' else ''}">
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="masthead"><div class="navbar">
+<header class="masthead">{'<a class="announcement" href="#por-dentro">Conheça a Webinarfy por dentro →</a>' if slug == 'index' else ''}<div class="navbar">
 <a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
 <button class="menu" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false">{icon("menu")}</button>
 <nav id="navigation" aria-label="Principal">{nav(slug)}</nav>
@@ -101,7 +101,7 @@ def journey_demo():
 def product_screens():
     return f"""
 <section class="section wrap product-screens" id="por-dentro">
-  <div class="section-heading"><span class="kicker">POR DENTRO DA PLATAFORMA</span><h2>Uma tela para cada etapa.</h2></div>
+  <div class="section-heading"><span class="kicker">A SOLUÇÃO</span><h2>Organize o webinar, automatize o fluxo e acompanhe os resultados.</h2></div>
   <article class="screen-showcase">
     <div class="screen-copy"><span class="kicker">INSCRIÇÕES</span><h3>Monte a página do evento.</h3><p>Mostre o tema, a data e o que a pessoa vai aprender. Veja como a página aparece em diferentes tamanhos de tela.</p>{link("Conhecer páginas", "recursos.html#paginas", "text-link")}</div>
     <div class="screen-stage signup-stage">
@@ -127,21 +127,39 @@ def product_screens():
 </section>
 """
 
-home = f'''<section class="motion-hero"><div class="wrap motion-layout">
-<div class="motion-copy"><span class="kicker">PLATAFORMA PARA WEBINARS</span>
-<h1>Do primeiro clique<br> <em>à próxima venda.</em></h1>
-<p>Organize inscrições, campanhas e resultados dos seus webinars em um só lugar.</p>
-<div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div></div>
-{journey_demo()}
-</div><div class="motion-strip wrap" aria-label="Etapas da operação"><span>{icon("panels-top-left")} Página</span><span>{icon("user-round-plus")} Inscrição</span><span>{icon("workflow")} Campanha</span><span>{icon("play")} Webinar</span><span>{icon("chart-no-axes-combined")} Relatórios</span></div></section>
+def example_carousel():
+    examples = [
+        ("Lançamento de curso", "Apresente a oferta ao final do webinar e acompanhe quem chegou até ela.", "rocket", "solucoes.html#lancamentos"),
+        ("Masterclass", "Use inscrições e taxa de presença para avaliar o interesse em um tema.", "graduation-cap", "solucoes.html#aulas"),
+        ("Demonstração de produto", "Mostre o produto em ação e compare o engajamento das edições.", "presentation", "solucoes.html#demonstracoes"),
+    ]
+    slides = "".join(f'<article class="example-slide"{" hidden" if i else ""}><div class="example-image">{icon(symbol)}</div><div class="example-content"><span class="kicker">EXEMPLO DE USO</span><h3>{title}</h3><p>{copy}</p>{link("Ver aplicação", href, "text-link")}</div></article>' for i,(title,copy,symbol,href) in enumerate(examples))
+    return f'<section class="section wrap examples"><div class="section-heading"><span class="kicker">CASOS DE USO</span><h2>Webinars na prática.</h2></div>{slides}<div class="slide-controls"><button type="button" data-slide="-1" aria-label="Exemplo anterior">{icon("arrow-left")}</button><span role="status" class="slide-position">1 / 3</span><button type="button" data-slide="1" aria-label="Próximo exemplo">{icon("arrow-right")}</button></div></section>'
+
+home = f'''<section class="reference-hero" data-layout="0">
+<div class="reference-intro"><span class="kicker">{icon("radio")} PLATAFORMA PARA WEBINARS</span>
+<h1>Transforme seus webinars em<br>novas oportunidades</h1>
+<p>Organize inscrições, campanhas e resultados em um só lugar.<br>Acompanhe a jornada do público da primeira visita à venda.</p>
+<div class="actions">{link("Conhecer a plataforma","plataforma.html","button ghost")}{link("Abrir demonstração",DEMO)}</div></div>
+<div class="reference-visuals"><div class="hero-demo">{journey_demo()}</div><div class="hero-photo" role="img" aria-label="Vales montanhosos ao amanhecer"></div></div>
+<button type="button" class="layout-switch" data-layout-switch>{icon("refresh-cw")} Alternar layout</button>
+</section>
+<section class="reference-ticker" aria-label="Etapas da operação">
+<div class="ticker-track"><div>✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div><div aria-hidden="true">✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div></div></section>
+<section class="section wrap reference-problem"><span class="kicker">O PROBLEMA</span><h2>Organizar um webinar envolve mais do que preparar a apresentação.</h2>{cards([
+("panels-top-left","mint","Inscrições dispersas","Páginas, formulários e contatos acabam em lugares diferentes.",None),
+("workflow","lavender","Tarefas repetidas","Cada edição traz confirmações, lembretes e etapas para acompanhar.",None),
+("chart-no-axes-combined","gold","Pouca visibilidade","Sem acompanhar o funil, fica difícil saber onde o público deixou de avançar.",None)])}</section>
 {product_screens()}
+<section class="section wrap reference-impact"><div class="section-heading"><span class="kicker">INDICADORES · EXEMPLO</span><h2>Resultados que você pode medir.</h2></div>
+<div class="impact-grid"><article><strong data-count="1250">1.250</strong><span>Inscrições</span></article><article><strong data-count="900">900</strong><span>Participantes</span></article><article><strong data-count="125">125</strong><span>Vendas</span></article></div></section>
 <section class="section wrap home-solutions"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Uma plataforma.<br>Vários tipos de webinar.</h2></div>{cards([
 ("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
 ("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
 <section class="section wrap"><div class="section-heading"><span class="kicker">RECURSOS</span><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
 <section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">COMO FUNCIONA</span><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-<section class="section wrap home-faq"><div class="section-heading"><span class="kicker">DÚVIDAS</span><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
+{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><span class="kicker">DÚVIDAS</span><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
 <section class="section wrap">{dashboard_preview()}</section>

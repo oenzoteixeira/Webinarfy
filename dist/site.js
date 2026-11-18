@@ -54,7 +54,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
       reveal.unobserve(target);
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".motion-hero ~ section .section-heading, .motion-hero ~ section article, .closing-inner").forEach((item) => {
+  document.querySelectorAll(".reference-hero ~ section .section-heading, .reference-hero ~ section article, .closing-inner").forEach((item) => {
     item.classList.add("reveal");
     reveal.observe(item);
   });
@@ -102,3 +102,42 @@ if (metricSelect) {
   metricSelect.addEventListener("change", showMetric);
   showMetric();
 }
+
+const heroLayout = document.querySelector(".reference-hero");
+document.querySelector("[data-layout-switch]")?.addEventListener("click", () => {
+  heroLayout.dataset.layout = String((Number(heroLayout.dataset.layout) + 1) % 3);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroLayout.querySelector(".reference-visuals").animate(
+      [{ opacity: .2, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+      { duration: 420, easing: "ease-out" }
+    );
+  }
+});
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const counter = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const element = entry.target;
+    const formatter = new Intl.NumberFormat("pt-BR");
+    const started = performance.now();
+    const value = Number(element.dataset.count);
+    function update(time) {
+      const t = Math.min(1, (time - started) / 900);
+      element.textContent = formatter.format(Math.round(value * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+    counter.unobserve(element);
+  }), { threshold: .5 });
+  document.querySelectorAll("[data-count]").forEach(element => counter.observe(element));
+}
+
+const exampleSlides = [...document.querySelectorAll(".example-slide")];
+let activeExample = 0;
+document.querySelectorAll("[data-slide]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeExample = (activeExample + Number(button.dataset.slide) + exampleSlides.length) % exampleSlides.length;
+    exampleSlides.forEach((slide, index) => { slide.hidden = index !== activeExample; });
+    document.querySelector(".slide-position").textContent = `${activeExample + 1} / ${exampleSlides.length}`;
+  });
+});
