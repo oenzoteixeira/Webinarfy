@@ -85,21 +85,21 @@ def dashboard_preview():
     <div class="preview-panels"><div class="preview-revenue"><strong>Receita ao longo do tempo</strong><div class="bars" aria-hidden="true">{"".join(f'<b style="--size:{height}%"></b>' for height in [24,31,27,45,39,51,48,63,57,74,68,83,77,97])}</div></div>
     <div class="preview-attendance"><strong>Presença</strong><div class="ring"><span>72%</span></div></div></div></div></div></div>'''
 
-home = f'''<section class="hero"><div class="wrap hero-content">
+home = f'''<section class="hero"><div class="landscape-front" aria-hidden="true"></div><div class="wrap hero-content">
   <span class="kicker">{icon("radio")} PLATAFORMA PARA WEBINARS</span>
   <h1>Webinars do início<br> <em>ao resultado.</em></h1>
   <p>Crie suas páginas de inscrição, organize campanhas e acompanhe o caminho do público da primeira visita à venda.</p>
   <div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div>
   {dashboard_preview()}
-</div></section>
-<section class="wrap product-strip" aria-label="Recursos principais">
-<span>{icon("clapperboard")} Webinars</span><span>{icon("panels-top-left")} Páginas</span><span>{icon("workflow")} Automações</span><span>{icon("chart-no-axes-combined")} Relatórios</span></section>
-<section class="section wrap"><div class="section-heading"><span class="kicker">RECURSOS</span><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
-<section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">COMO FUNCIONA</span><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-<section class="section wrap"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Qual é o objetivo<br>do seu próximo webinar?</h2></div>{cards([
+</div>
+<div class="wrap product-strip" aria-label="Recursos principais">
+<span>{icon("clapperboard")} Webinars</span><span>{icon("panels-top-left")} Páginas</span><span>{icon("workflow")} Automações</span><span>{icon("chart-no-axes-combined")} Relatórios</span></div></section>
+<section class="section wrap home-solutions"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Uma plataforma.<br>Vários tipos de webinar.</h2></div>{cards([
 ("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
 ("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
+<section class="section wrap"><div class="section-heading"><span class="kicker">RECURSOS</span><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
+<section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">COMO FUNCIONA</span><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
 {cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
