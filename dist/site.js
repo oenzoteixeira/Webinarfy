@@ -171,15 +171,25 @@ if (scrollHeadline) {
   queueHeadline();
 }
 
-const canHover = matchMedia("(hover: hover) and (pointer: fine)");
-document.querySelectorAll(".problem-card").forEach(card => {
+const problemCards = [...document.querySelectorAll(".problem-card")];
+function activateProblem(activeCard) {
+  problemCards.forEach(card => {
+    const expanded = card === activeCard;
+    card.querySelector(".problem-toggle").setAttribute("aria-expanded", String(expanded));
+    card.querySelector(".problem-description").setAttribute("aria-hidden", String(!expanded));
+  });
+}
+
+problemCards.forEach(card => {
+  const button = card.querySelector(".problem-toggle");
   card.addEventListener("pointerenter", event => {
-    if (canHover.matches && event.pointerType === "mouse") card.open = true;
+    if (event.pointerType === "mouse") activateProblem(card);
   });
   card.addEventListener("pointerleave", event => {
-    if (canHover.matches && event.pointerType === "mouse") card.open = false;
+    if (event.pointerType === "mouse") activateProblem(null);
   });
-  card.querySelector("summary").addEventListener("click", event => {
-    if (canHover.matches && event.pointerType === "mouse") event.preventDefault();
+  button.addEventListener("click", event => {
+    if (event.pointerType === "mouse" && card.matches(":hover")) return;
+    activateProblem(button.getAttribute("aria-expanded") === "true" ? null : card);
   });
 });

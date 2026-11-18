@@ -207,7 +207,7 @@ def problem_cards():
         ("chart-no-axes-combined", "Pouca visibilidade", "Sem acompanhar o funil, fica difícil saber onde o público deixou de avançar."),
     ]
     return '<div class="problem-cards">' + ''.join(
-        f'<details class="problem-card" name="webinar-problems"><summary><span class="problem-icon">{icon(symbol)}</span><span class="problem-title">{title}{icon("plus")}</span></summary><p>{copy}</p></details>'
+        f'<article class="problem-card"><button class="problem-toggle" type="button" aria-expanded="false" aria-controls="problem-copy-{symbol}"><span class="problem-icon">{icon(symbol)}</span><span class="problem-title">{title}{icon("plus")}</span></button><div class="problem-description" id="problem-copy-{symbol}" aria-hidden="true"><div><p>{copy}</p></div></div></article>'
         for symbol, title, copy in items
     ) + '</div>'
 
