@@ -468,3 +468,13 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
   color: #c3f7e9;
   box-shadow: inset 0 -2px 0 var(--brand-cyan);
 }
+
+/* Page and section headings now lead directly. */
+.reference-intro h1 { margin-top: 0; }
+.section-heading > h2:first-child,
+.reference-problem > h2:first-child,
+.editorial h2:first-child,
+.screen-copy h3:first-child,
+.example-content h3:first-child,
+.closing h2:first-child { margin-top: 0; }
+.home-solutions h2 { max-width: 18ch; margin-inline: auto; }
