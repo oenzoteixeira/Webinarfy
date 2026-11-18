@@ -39,7 +39,7 @@ def layout(slug, title, description, body):
 </head>
 <body class="{'agent-layout' if slug == 'index' else ''}">
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="masthead">{'<a class="announcement" href="#por-dentro">Conheça a Webinarfy por dentro →</a>' if slug == 'index' else ''}<div class="navbar">
+{'<a class="announcement" href="#por-dentro">Conheça a Webinarfy por dentro →</a>' if slug == 'index' else ''}<header class="masthead"><div class="navbar">
 <a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
 <button class="menu" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false">{icon("menu")}</button>
 <nav id="navigation" aria-label="Principal">{nav(slug)}<a href="./#precos">Preços</a></nav>
