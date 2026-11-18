@@ -515,14 +515,14 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
 }
 
 .capability-section { background: #030404; border-block: 1px solid #202423; }
-.capability-wrap { width: min(1440px, calc(100% - 32px)); margin-inline: auto; }
-.capability-wrap > h2 { max-width: 19ch; margin-bottom: clamp(36px, 6vw, 84px); text-align: left; text-wrap: initial; line-height: 1.04; }
+.capability-section { padding-block: clamp(38px, 5vw, 68px); }
+.capability-wrap > h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); margin-bottom: clamp(18px, 2.5vw, 30px); text-align: left; line-height: 1.08; }
 .capability-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); border-top: 1px solid #252827; border-left: 1px solid #252827; }
 .capability-card { min-width: 0; grid-column: span 2; display: flex; flex-direction: column; border-right: 1px solid #252827; border-bottom: 1px solid #252827; }
 .capability-card:nth-child(n+4) { grid-column: span 3; }
-.capability-visual { min-height: clamp(215px,25vw,355px); display: grid; place-items: center; padding: clamp(12px,3vw,36px); }
-.capability-copy { padding: 0 clamp(15px,2.6vw,38px) clamp(24px,3.3vw,48px); }
-.capability-copy h3 { font-family: var(--serif); font-size: clamp(1.5rem,2.6vw,2.25rem); font-weight: 400; margin-bottom: 13px; }
+.capability-visual { min-height: 168px; display: grid; place-items: center; padding: clamp(12px,1.6vw,20px); }
+.capability-copy { padding: 0 clamp(15px,2vw,26px) 22px; }
+.capability-copy h3 { font-family: var(--serif); font-size: clamp(1.35rem,2.15vw,1.85rem); font-weight: 400; margin-bottom: 13px; }
 .capability-copy p { max-width: 54ch; }
 .capability-nodes { width: min(100%,245px); display: grid; gap: 8px; }
 .capability-nodes span { display: flex; align-items: center; gap: 9px; padding: 9px 12px; background: #090e0d; border: 1px solid #24453b; border-radius: 6px; font-size: .79rem; }
@@ -536,7 +536,7 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
 .node-list span { border-color: transparent; }
 .node-report { width: min(100%, 410px); grid-template-columns: repeat(3,minmax(0,1fr)); }
 .node-report span { justify-content: center; flex-wrap: wrap; text-align: center; }
-.capability-card .integration-motion-slot { width: 100%; aspect-ratio: auto; height: 100%; min-height: 140px; background: #070a09; border: 1px solid #1b2925; border-radius: 4px; }
+.capability-card .integration-motion-slot { width: 100%; aspect-ratio: auto; height: 100%; min-height: 116px; background: #070a09; border: 1px solid #1b2925; border-radius: 4px; }
 .capability-link { display: flex; justify-content: end; margin-top: 17px; }
 @media(max-width: 760px) {
   .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

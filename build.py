@@ -164,8 +164,8 @@ def capability_nodes(items, variant):
     ) + '</div>'
 
 integrations_home = f"""<section class="section capability-section" aria-labelledby="capabilities-title">
-<div class="capability-wrap">
-  <h2 id="capabilities-title">Organize seus webinars, automatize campanhas e acompanhe cada resultado.</h2>
+<div class="wrap capability-wrap">
+  <h2 id="capabilities-title">Recursos para seus webinars</h2>
   <div class="capability-grid">
     {capability_card("Páginas de inscrição", "Apresente seu evento e reúna as inscrições em um só lugar.", capability_nodes([("panels-top-left", "Página do evento"), ("list", "Formulário"), ("users-round", "Inscritos")], "node-stack"))}
     {capability_card("Fluxos de campanha", "Estruture a comunicação da confirmação ao lembrete.", capability_nodes([("user-round-plus", "Inscrição recebida"), ("mail", "Confirmação"), ("bell", "Lembrete")], "node-flow"))}
@@ -199,13 +199,14 @@ home = f'''<section class="reference-hero" data-layout="0">
 {product_screens()}
 <section class="section wrap reference-impact"><div class="section-heading"><h2>Resultados que você pode medir.</h2><p>Dados de exemplo de um webinar.</p></div>
 <div class="impact-grid"><article><strong data-count="1250">1.250</strong><span>Inscrições</span></article><article><strong data-count="900">900</strong><span>Participantes</span></article><article><strong data-count="125">125</strong><span>Vendas</span></article></div></section>
+{integrations_home}
 <section class="section wrap home-solutions"><div class="section-heading"><h2>Uma plataforma. Vários tipos de webinar.</h2></div>{cards([
 ("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
 ("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
 <section class="section wrap"><div class="section-heading"><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
 <section class="section process"><div class="wrap process-grid"><div class="section-heading"><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-{integrations_home}{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
+{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
 <section class="section wrap">{dashboard_preview()}</section>
