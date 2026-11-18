@@ -200,6 +200,9 @@ def pricing_section():
       <div class="price-grid">{cards_html}</div>
     </div></section>"""
 
+problem_title = "Organizar um webinar envolve mais do que preparar a apresentação."
+problem_words = " ".join(f'<span>{word}</span>' for word in problem_title.split())
+
 home = f'''<section class="reference-hero" data-layout="0">
 <div class="reference-intro"><h1>Transforme seus webinars em<br>novas oportunidades</h1>
 <p>Organize inscrições, campanhas e resultados em um só lugar.<br>Acompanhe a jornada do público da primeira visita à venda.</p>
@@ -209,7 +212,7 @@ home = f'''<section class="reference-hero" data-layout="0">
 </section>
 <section class="reference-ticker" aria-label="Etapas da operação">
 <div class="ticker-track"><div>✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div><div aria-hidden="true">✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div></div></section>
-<section class="section wrap reference-problem"><h2>Organizar um webinar envolve mais do que preparar a apresentação.</h2>{cards([
+<section class="section wrap reference-problem"><h2 class="scroll-headline">{problem_words}</h2>{cards([
 ("panels-top-left","mint","Inscrições dispersas","Páginas, formulários e contatos acabam em lugares diferentes.",None),
 ("workflow","lavender","Tarefas repetidas","Cada edição traz confirmações, lembretes e etapas para acompanhar.",None),
 ("chart-no-axes-combined","gold","Pouca visibilidade","Sem acompanhar o funil, fica difícil saber onde o público deixou de avançar.",None)])}</section>

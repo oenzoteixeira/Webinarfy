@@ -141,3 +141,32 @@ document.querySelectorAll("[data-slide]").forEach(button => {
     document.querySelector(".slide-position").textContent = `${activeExample + 1} / ${exampleSlides.length}`;
   });
 });
+
+const scrollHeadline = document.querySelector(".scroll-headline");
+if (scrollHeadline) {
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const words = [...scrollHeadline.children];
+  let frame = null;
+  const clamp = value => Math.max(0, Math.min(1, value));
+
+  function paintHeadline() {
+    frame = null;
+    const { top, height } = scrollHeadline.getBoundingClientRect();
+    const start = innerHeight * .85;
+    const end = Math.max(innerHeight * .24 - height, 0);
+    const progress = clamp((start - top) / (start - end));
+    words.forEach((word, index) => {
+      const intensity = motionPreference.matches ? 1 : clamp(progress * (words.length + 3) / 3 - index / 3);
+      word.style.setProperty("--word-light", `${Math.round(56 + 44 * intensity)}%`);
+    });
+  }
+
+  function queueHeadline() {
+    if (frame === null) frame = requestAnimationFrame(paintHeadline);
+  }
+
+  addEventListener("scroll", queueHeadline, { passive: true });
+  addEventListener("resize", queueHeadline);
+  motionPreference.addEventListener("change", queueHeadline);
+  queueHeadline();
+}
