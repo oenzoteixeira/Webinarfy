@@ -359,7 +359,7 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
 
 /* AgentLab template proportions in the Webinarfy palette. */
 .agent-layout { --serif: Georgia, 'Times New Roman', serif; }
-.agent-layout .masthead { position: relative; padding: 0; }
+.agent-layout .masthead { position: sticky; padding: 0; }
 .announcement { display: block; text-align: center; background: #000; border-bottom: 1px solid #171919; color: #aaa; font-size: 14px; line-height: 29px; }
 .agent-layout .navbar { width: 100%; border: 0; border-radius: 0; gap: 48px; justify-content: flex-start; padding: 15px 30px; min-height: 73px; background: #080909; }
 .agent-layout .nav-cta { margin-left: auto; }
