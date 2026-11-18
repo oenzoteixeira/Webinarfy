@@ -153,11 +153,27 @@ def integration_cards(columns):
         groups.append(f'<ul class="integration-stack">{cards}</ul>')
     return '<div class="integration-cards">' + "".join(groups) + '</div>'
 
-integrations_home = f"""<section class="section integration-showcase" id="integracoes">
-<div class="wrap integration-grid">
-  <div><h2>Conecte seu webinar às ferramentas que você já usa.</h2><p>Veja as plataformas de referência para rastreamento, pagamentos, marketing e automação.</p>
-  {link("Ver todas as integrações", "integracoes.html", "button integration-cta")}</div>
-  <div class="integration-motion-slot" aria-hidden="true"></div>
+def capability_card(title, copy, visual, extra=""):
+    return f"""<article class="capability-card" {extra}>
+<div class="capability-visual" aria-hidden="true">{visual}</div>
+<div class="capability-copy"><h3>{title}</h3><p>{copy}</p></div></article>"""
+
+def capability_nodes(items, variant):
+    return f'<div class="capability-nodes {variant}">' + "".join(
+        f'<span>{icon(symbol)}{label}</span>' for symbol, label in items
+    ) + '</div>'
+
+integrations_home = f"""<section class="section capability-section" aria-labelledby="capabilities-title">
+<div class="capability-wrap">
+  <h2 id="capabilities-title">Organize seus webinars, automatize campanhas e acompanhe cada resultado.</h2>
+  <div class="capability-grid">
+    {capability_card("Páginas de inscrição", "Apresente seu evento e reúna as inscrições em um só lugar.", capability_nodes([("panels-top-left", "Página do evento"), ("list", "Formulário"), ("users-round", "Inscritos")], "node-stack"))}
+    {capability_card("Fluxos de campanha", "Estruture a comunicação da confirmação ao lembrete.", capability_nodes([("user-round-plus", "Inscrição recebida"), ("mail", "Confirmação"), ("bell", "Lembrete")], "node-flow"))}
+    {capability_card("Gestão de webinars", "Organize o conteúdo e acompanhe o andamento de cada edição.", capability_nodes([("clapperboard", "Webinar"), ("video", "Conteúdo"), ("calendar-days", "Programação")], "node-list"))}
+    {capability_card("Relatórios e conversão", "Compare inscrições, presença e vendas para entender onde o público avançou.", capability_nodes([("users-round", "Inscrições"), ("play", "Presença"), ("shopping-bag", "Vendas")], "node-report"))}
+    {capability_card("Integrações", "Explore ferramentas de rastreamento, pagamentos, marketing e automação.", '<div class="integration-motion-slot"></div>', 'id="integracoes"')}
+  </div>
+  <div class="capability-link">{link("Ver todas as integrações", "integracoes.html", "text-link")}</div>
 </div></section>"""
 
 integrations = subhero("Integrações", "Integrações da Webinarfy.", "Catálogo de referência para planejar as conexões do seu webinar.") + f"""
