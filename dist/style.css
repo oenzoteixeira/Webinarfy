@@ -600,3 +600,18 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
   .problem-icon { top: 16px; width: 44px; height: 44px; }
   .problem-icon svg { width: 23px; height: 23px; }
 }
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .problem-card { interpolate-size: allow-keywords; }
+  .problem-card::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size .46s cubic-bezier(.25, .75, .25, 1),
+      opacity .34s ease,
+      content-visibility .46s allow-discrete;
+  }
+  .problem-card[open]::details-content { block-size: auto; opacity: 1; }
+  .problem-card p { animation: none; }
+}
