@@ -157,7 +157,7 @@ integrations_home = f"""<section class="section integration-showcase" id="integr
 <div class="wrap integration-grid">
   <div><h2>Conecte seu webinar às ferramentas que você já usa.</h2><p>Veja as plataformas de referência para rastreamento, pagamentos, marketing e automação.</p>
   {link("Ver todas as integrações", "integracoes.html", "button integration-cta")}</div>
-  {integration_cards([column[:4] for column in integration_columns])}
+  <div class="integration-motion-slot" aria-hidden="true"></div>
 </div></section>"""
 
 integrations = subhero("Integrações", "Integrações da Webinarfy.", "Catálogo de referência para planejar as conexões do seu webinar.") + f"""
