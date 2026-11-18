@@ -424,3 +424,32 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
   .example-slide:not([hidden]), .agent-layout .home-faq { grid-template-columns: 1fr; }
   .example-image { min-height: 145px; }
 }
+
+/* Light editorial bands between the dark product demonstrations. */
+.agent-layout :is(.reference-problem,.reference-impact,.examples) {
+  --ink: #111817;
+  --muted: #475752;
+  --mint: #246552;
+  --line: #d6e0db;
+  width: 100%;
+  padding-inline: max(24px, calc((100% - 1180px) / 2));
+  background: #fff;
+  color: var(--ink);
+}
+.agent-layout .reference-impact { background: #f4f7f5; }
+.agent-layout .reference-problem .cards article,
+.agent-layout .impact-grid article,
+.agent-layout .example-slide:not([hidden]) {
+  background: #f9fbfa;
+  border-color: var(--line);
+}
+.agent-layout .examples .example-image { background: #e6efea; }
+.agent-layout .examples .example-image svg { color: #3c7865; }
+.agent-layout .examples .slide-controls button { background: #fff; color: var(--ink); }
+.agent-layout .examples .slide-controls button:hover { background: #e6efea; }
+.agent-layout :is(.reference-problem,.reference-impact,.examples) :focus-visible {
+  outline-color: #246552;
+}
+@media(max-width:570px) {
+  .agent-layout :is(.reference-problem,.reference-impact,.examples) { padding-inline: 16px; }
+}
