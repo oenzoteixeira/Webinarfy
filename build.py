@@ -98,13 +98,43 @@ def journey_demo():
         panels.append(f'<div class="journey-panel" role="tabpanel" id="journey-panel-{index}" aria-labelledby="journey-tab-{index}" tabindex="0"{" hidden" if index else ""}><h2>{title}</h2><p>{copy}</p><ol>{rows}</ol></div>')
     return f'<div class="journey"><div class="journey-head"><span>{icon("radio")} Fluxo do webinar</span><small>DEMONSTRAÇÃO</small></div><div class="journey-tabs" role="tablist" aria-label="Etapas do webinar">{"".join(tabs)}</div>{"".join(panels)}</div>'
 
+def product_screens():
+    return f"""
+<section class="section wrap product-screens" id="por-dentro">
+  <div class="section-heading"><span class="kicker">POR DENTRO DA PLATAFORMA</span><h2>Uma tela para cada etapa.</h2></div>
+  <article class="screen-showcase">
+    <div class="screen-copy"><span class="kicker">INSCRIÇÕES</span><h3>Monte a página do evento.</h3><p>Mostre o tema, a data e o que a pessoa vai aprender. Veja como a página aparece em diferentes tamanhos de tela.</p>{link("Conhecer páginas", "recursos.html#paginas", "text-link")}</div>
+    <div class="screen-stage signup-stage">
+      <div class="screen-toolbar"><span>{icon("panels-top-left")} Prévia da inscrição</span><button type="button" data-device aria-pressed="false">Ver no celular {icon("smartphone")}</button></div>
+      <div class="signup-preview"><span>AULA ONLINE · EXEMPLO</span><strong>Planeje seu próximo lançamento.</strong><p>Quinta-feira · 19h</p><a href="recursos.html#paginas">Conhecer páginas {icon("arrow-right")}</a></div>
+    </div>
+  </article>
+  <article class="screen-showcase">
+    <div class="screen-copy"><span class="kicker">AUTOMAÇÕES</span><h3>Acompanhe cada ação do fluxo.</h3><p>Veja uma simulação da sequência entre a inscrição e o lembrete do evento.</p>{link("Conhecer automações", "recursos.html#automacoes", "text-link")}</div>
+    <div class="screen-stage flow-stage">
+      <div class="screen-toolbar"><span>{icon("workflow")} Fluxo de confirmação</span><button type="button" data-run>Simular fluxo {icon("play")}</button></div>
+      <ol class="flow-nodes"><li>{icon("user-round-plus")} Inscrição recebida</li><li>{icon("mail")} Confirmação preparada</li><li>{icon("bell")} Lembrete programado</li></ol>
+      <progress max="3" value="0" aria-label="Progresso da simulação"></progress><p class="flow-status" role="status">Pronto para simular</p>
+    </div>
+  </article>
+  <article class="screen-showcase">
+    <div class="screen-copy"><span class="kicker">RELATÓRIOS</span><h3>Veja onde o público avançou.</h3><p>Compare os números de audiência e de vendas. Os dados abaixo são ilustrativos.</p>{link("Abrir dashboard de teste", DEMO, "text-link")}</div>
+    <div class="screen-stage results-stage">
+      <div class="screen-toolbar"><span>{icon("chart-no-axes-combined")} Conversão por etapa</span><label><span class="visually-hidden">Métrica</span><select data-metric><option value="audience">Audiência</option><option value="sales">Vendas</option></select></label></div>
+      <div class="demo-bars" aria-live="polite"></div>
+    </div>
+  </article>
+</section>
+"""
+
 home = f'''<section class="motion-hero"><div class="wrap motion-layout">
 <div class="motion-copy"><span class="kicker">PLATAFORMA PARA WEBINARS</span>
 <h1>Do primeiro clique<br> <em>à próxima venda.</em></h1>
 <p>Organize inscrições, campanhas e resultados dos seus webinars em um só lugar.</p>
 <div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div></div>
 {journey_demo()}
-</div></section>
+</div><div class="motion-strip wrap" aria-label="Etapas da operação"><span>{icon("panels-top-left")} Página</span><span>{icon("user-round-plus")} Inscrição</span><span>{icon("workflow")} Campanha</span><span>{icon("play")} Webinar</span><span>{icon("chart-no-axes-combined")} Relatórios</span></div></section>
+{product_screens()}
 <section class="section wrap home-solutions"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Uma plataforma.<br>Vários tipos de webinar.</h2></div>{cards([
 ("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
 ("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
