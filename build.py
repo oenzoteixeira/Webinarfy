@@ -1,0 +1,147 @@
+from pathlib import Path
+from html import escape
+
+DIST = Path(__file__).resolve().parent / "dist"
+DEMO = "https://webinarfy-studio-enzog.autumnorangutan8.chatgpt.site/"
+PAGES = [
+    ("plataforma", "Plataforma"),
+    ("recursos", "Recursos"),
+    ("solucoes", "Soluções"),
+    ("sobre", "Sobre"),
+    ("faq", "FAQ"),
+]
+
+def icon(name):
+    return f'<i data-lucide="{name}" aria-hidden="true"></i>'
+
+def link(label, url, style="button"):
+    return f'<a class="{style}" href="{url}">{label}{icon("arrow-up-right" if url == DEMO else "arrow-right")}</a>'
+
+def nav(current):
+    return "".join(f'<a href="{slug}.html"{" aria-current=page" if slug == current else ""}>{label}</a>' for slug, label in PAGES)
+
+def cta():
+    return f'''<section class="closing wrap"><div class="closing-inner"><span class="kicker">{icon("radio")} DEMONSTRAÇÃO</span>
+    <h2>Veja como é por dentro.</h2><p>Navegue por um painel de exemplo e explore o funil, os filtros e os indicadores de um webinar.</p>
+    {link("Abrir dashboard de teste", DEMO)}</div></section>'''
+
+def layout(slug, title, description, body):
+    logo = '<span class="wordmark"><img src="assets/brand.png" alt="Webinarfy"></span>'
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07100f">
+<title>{escape(title)} · Webinarfy</title>
+<meta name="description" content="{escape(description, quote=True)}">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/lucide.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="masthead"><div class="navbar">
+<a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
+<button class="menu" type="button" aria-label="Abrir menu" aria-controls="navigation" aria-expanded="false">{icon("menu")}</button>
+<nav id="navigation" aria-label="Principal">{nav(slug)}</nav>
+{link("Ver demo", DEMO, "button nav-cta")}
+</div></header>
+<main id="main">{body}</main>
+<footer><div class="wrap footer-grid"><div><a href="./" class="logo" aria-label="Webinarfy — Início">{logo}</a>
+<p>Uma plataforma para planejar webinars e acompanhar resultados.</p></div>
+<nav aria-label="Rodapé">{nav(slug)}</nav><div>{link("Dashboard de teste", DEMO, "text-link")}</div>
+</div><div class="wrap footer-base">© 2026 Webinarfy</div></footer>
+</body></html>'''
+
+def subhero(label, title, copy):
+    return f'''<section class="subhero"><div class="wrap"><a class="crumb" href="./">Início</a><span class="crumb-divider">/</span><span class="crumb">{label}</span>
+      <h1>{title}</h1><p>{copy}</p></div></section>'''
+
+def cards(items):
+    return '<div class="cards">'+''.join(f'''<article><div class="feature-icon {tone}">{icon(symbol)}</div>
+    <h3>{title}</h3><p>{copy}</p>{link("Explorar", href, "text-link") if href else ""}</article>'''
+    for symbol, tone, title, copy, href in items)+'</div>'
+
+steps = [
+    ("01", "Prepare o webinar", "Defina o formato, organize o conteúdo e monte a página de inscrição.", "panels-top-left"),
+    ("02", "Organize a campanha", "Planeje os pontos de contato com o público e organize os fluxos da campanha.", "workflow"),
+    ("03", "Leia os resultados", "Compare visitas, inscrições, presença e vendas para entender como o público avançou.", "chart-no-axes-combined"),
+]
+
+features = [
+    ("clapperboard", "mint", "Webinars e vídeos", "Organize o conteúdo e acompanhe seus eventos de um só lugar.", "recursos.html#webinars"),
+    ("workflow", "lavender", "Páginas e automações", "Estruture inscrições, campanhas e fluxos de comunicação em torno do evento.", "recursos.html#automacoes"),
+    ("chart-no-axes-combined", "gold", "Relatórios e conversão", "Acompanhe a jornada do público e compare os resultados entre períodos.", "recursos.html#relatorios"),
+]
+
+def step_list():
+    return '<div class="steps">'+''.join(f'<article><span class="step-index">{n}</span><div class="step-copy"><h3>{title}</h3><p>{desc}</p></div>{icon(symbol)}</article>' for n, title, desc, symbol in steps)+'</div>'
+
+def dashboard_preview():
+    kpis = [("Faturamento","R$ 48.750","wallet"),("Inscritos","1.250","users-round"),("Participantes","900","play"),("Vendas","125","shopping-bag")]
+    return f'''<div class="preview" aria-label="Prévia ilustrativa do painel">
+    <div class="preview-top"><div class="window-dots"><b></b><b></b><b></b></div><div>{icon("layout-dashboard")} Visão geral</div><span>Dados de exemplo</span></div>
+    <div class="preview-body"><aside aria-hidden="true"><strong>Workspace</strong><span class="active">{icon("layout-dashboard")} Dashboard</span><span>{icon("clapperboard")} Webinars</span><span>{icon("workflow")} Automações</span><span>{icon("chart-no-axes-combined")} Relatórios</span></aside>
+    <div class="preview-content"><div class="preview-heading"><strong>Resultados dos seus webinars</strong><span>{icon("calendar-days")} Este mês</span></div>
+    <div class="preview-kpis">{"".join(f'<div><span>{icon(symbol)} {label}</span><strong>{value}</strong></div>' for label, value, symbol in kpis)}</div>
+    <div class="preview-panels"><div class="preview-revenue"><strong>Receita ao longo do tempo</strong><div class="bars" aria-hidden="true">{"".join(f'<b style="--size:{height}%"></b>' for height in [24,31,27,45,39,51,48,63,57,74,68,83,77,97])}</div></div>
+    <div class="preview-attendance"><strong>Presença</strong><div class="ring"><span>72%</span></div></div></div></div></div></div>'''
+
+home = f'''<section class="hero"><div class="wrap hero-content">
+  <span class="kicker">{icon("radio")} PLATAFORMA PARA WEBINARS</span>
+  <h1>Webinars do início<br> <em>ao resultado.</em></h1>
+  <p>Crie suas páginas de inscrição, organize campanhas e acompanhe o caminho do público da primeira visita à venda.</p>
+  <div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div>
+  {dashboard_preview()}
+</div></section>
+<section class="wrap product-strip" aria-label="Recursos principais">
+<span>{icon("clapperboard")} Webinars</span><span>{icon("panels-top-left")} Páginas</span><span>{icon("workflow")} Automações</span><span>{icon("chart-no-axes-combined")} Relatórios</span></section>
+<section class="section wrap"><div class="section-heading"><span class="kicker">RECURSOS</span><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
+<section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">COMO FUNCIONA</span><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
+<section class="section wrap"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Qual é o objetivo<br>do seu próximo webinar?</h2></div>{cards([
+("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
+("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
+("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
+{cta()}'''
+
+platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
+<section class="section wrap">{dashboard_preview()}</section>
+<section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">DA PÁGINA AO RELATÓRIO</span><h2>Como funciona</h2><p>Veja o que você organiza antes, durante e depois do evento.</p></div>{step_list()}</div></section>
+<section class="section wrap"><div class="section-heading"><h2>Explore os recursos</h2></div>{cards(features)}</section>{cta()}'''
+
+def detail_sections(items):
+    return '<section class="section wrap details-list">'+''.join(f'''<article id="{slug}"><div class="feature-icon {tone}">{icon(symbol)}</div><div><h2>{title}</h2><p>{copy}</p><ul>{"".join(f"<li>{item}</li>" for item in bullets)}</ul></div></article>''' for slug, symbol, tone, title, copy, bullets in items)+'</section>'
+
+resources = subhero("Recursos","Do link de inscrição<br><em>ao funil de vendas.</em>","Conheça os recursos que ajudam a organizar o webinar e entender o comportamento do público.") + detail_sections([
+    ("webinars","clapperboard","mint","Webinars e vídeos","Reúna o conteúdo do evento e acompanhe o status dos seus webinars.",["Organize vídeos e informações do evento.","Consulte seus webinars e os dados de cada edição."]),
+    ("paginas","panels-top-left","lavender","Páginas e testes A/B","Apresente o evento, compartilhe o link e avalie versões diferentes da página.",["Dê destaque ao tema, à data e ao formulário de inscrição.","Compare versões de páginas para orientar melhorias."]),
+    ("automacoes","workflow","gold","Fluxos e campanhas","Organize as etapas de comunicação que acompanham o evento.",["Desenhe fluxos para diferentes etapas da jornada.","Gerencie campanhas recorrentes e grupos de WhatsApp no painel."]),
+    ("relatorios","chart-no-axes-combined","mint","Relatórios e conversão","Acompanhe as etapas do funil e identifique onde o público mais avança ou sai.",["Veja visitas, inscrições, presença, ofertas e vendas.","Compare períodos e acompanhe o tempo médio por sessão."]),
+]) + cta()
+
+solutions = subhero("Soluções","Webinars para<br><em>objetivos diferentes.</em>","Explore três formas de usar webinars para apresentar, ensinar e conversar com o seu público.") + detail_sections([
+    ("lancamentos","rocket","gold","Lançamentos","Apresente a oferta em um evento e acompanhe o caminho até a compra.",["Antes: crie a inscrição e organize a divulgação.","Depois: compare presença, visualizações da oferta e vendas."]),
+    ("aulas","graduation-cap","mint","Aulas e masterclasses","Reúna o público para uma aula, workshop ou apresentação de conteúdo.",["Antes: confirme o tema, a agenda e a página da aula.","Depois: use a taxa de presença para avaliar o comparecimento."]),
+    ("demonstracoes","presentation","lavender","Demonstrações de produto","Mostre como o produto resolve uma tarefa real e acompanhe a participação.",["Antes: prepare um roteiro com os casos mais relevantes.","Depois: compare dados de inscrição e audiência para ajustar o próximo encontro."]),
+]) + cta()
+
+about = subhero("Sobre","Sobre a <em>Webinarfy.</em>","A Webinarfy é uma plataforma para quem usa webinars para ensinar, apresentar produtos ou lançar ofertas.") + '''
+<section class="section wrap editorial"><div><span class="kicker">O QUE A WEBINARFY FAZ</span><h2>Reúne as etapas do webinar em um só lugar.</h2></div><div><p>Um webinar começa no momento em que alguém encontra a página de inscrição. O trabalho continua com a preparação do conteúdo, a comunicação da campanha e a análise de quem realmente participou.</p><p>A Webinarfy reúne esses pontos em um painel para facilitar a organização de cada edição e a leitura dos resultados.</p><p>A plataforma foi pensada para criadores, empresas, especialistas e equipes que organizam apresentações online.</p></div></section>''' + cta()
+
+questions = [
+    ("O que é a Webinarfy?","É uma plataforma para organizar webinars, páginas de inscrição, campanhas e relatórios de desempenho."),
+    ("Para quem a plataforma é indicada?","Para pessoas e equipes que fazem lançamentos, aulas, masterclasses ou apresentações de produto pela internet."),
+    ("Quais indicadores posso explorar?","O painel de demonstração apresenta visitas, inscrições, participantes, visualizações da oferta, vendas e tempo médio por sessão."),
+    ("Como posso conhecer a plataforma?",f'Abra a <a href="{DEMO}">dashboard de teste</a> e explore o funil, os relatórios e os filtros de período.'),
+    ("Os dados da demo são reais?","A dashboard de teste usa dados ilustrativos para mostrar como os números e os gráficos aparecem na interface."),
+]
+faq = subhero("FAQ","Perguntas <em>frequentes.</em>","Respostas sobre a plataforma e o painel de demonstração.") + '<section class="section wrap faq-list">' + ''.join(f'<details><summary>{q}{icon("plus")}</summary><p>{a}</p></details>' for q,a in questions)+'</section>'+cta()
+
+content = {
+    "index": ("Webinars do início ao resultado", "Conheça a Webinarfy, plataforma para organizar seus webinars e acompanhar os resultados de cada evento.", home),
+    "plataforma": ("Plataforma", "Veja como funciona a Webinarfy antes, durante e depois de um webinar.", platform),
+    "recursos": ("Recursos", "Explore webinars, páginas, testes A/B, automações e relatórios na Webinarfy.", resources),
+    "solucoes": ("Soluções", "Conheça aplicações da Webinarfy para lançamentos, aulas e demonstrações de produtos.", solutions),
+    "sobre": ("Sobre", "Conheça a Webinarfy e a proposta por trás da sua plataforma de webinars.", about),
+    "faq": ("Perguntas frequentes", "Tire dúvidas sobre a Webinarfy e explore a dashboard de demonstração.", faq),
+}
+for slug, (title, description, body) in content.items():
+    (DIST / f"{slug}.html").write_text(layout(slug, title, description, body), encoding="utf-8")
