@@ -453,3 +453,18 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
 @media(max-width:570px) {
   .agent-layout :is(.reference-problem,.reference-impact,.examples) { padding-inline: 16px; }
 }
+
+/* Webinarfy cyan, reserved for primary actions and selection. */
+:root { --brand-cyan: #00e8b5; }
+.announcement:hover, .reference-intro .kicker svg,
+.journey-head svg, .journey-panel li svg { color: var(--brand-cyan); }
+.agent-layout .reference-intro .button:not(.ghost) {
+  color: #031813;
+  background: var(--brand-cyan);
+  border-color: var(--brand-cyan);
+}
+.agent-layout .reference-intro .button:not(.ghost):hover { background: #43efc8; }
+.journey-tabs button[aria-selected=true] {
+  color: #c3f7e9;
+  box-shadow: inset 0 -2px 0 var(--brand-cyan);
+}
