@@ -106,24 +106,27 @@ def product_screens():
   <div class="product-grid">
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Monte a página do evento.</h3><p>Mostre o tema, a data e o que a pessoa vai aprender. Veja como a página aparece em diferentes tamanhos de tela.</p>{link("Conhecer páginas", "recursos.html#paginas", "text-link")}</div>
-    <div class="screen-stage signup-stage">
+    <div class="screen-stage signup-stage"><div class="screen-window">
       <div class="screen-toolbar"><span>{icon("panels-top-left")} Prévia da inscrição</span><button type="button" data-device aria-pressed="false">Ver no celular {icon("smartphone")}</button></div>
       <div class="signup-preview"><span>AULA ONLINE · EXEMPLO</span><strong>Planeje seu próximo lançamento.</strong><p>Quinta-feira · 19h</p><a href="recursos.html#paginas">Conhecer páginas {icon("arrow-right")}</a></div>
+    </div>
     </div>
   </article>
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Acompanhe cada ação do fluxo.</h3><p>Veja uma simulação da sequência entre a inscrição e o lembrete do evento.</p>{link("Conhecer automações", "recursos.html#automacoes", "text-link")}</div>
-    <div class="screen-stage flow-stage">
+    <div class="screen-stage flow-stage"><div class="screen-window">
       <div class="screen-toolbar"><span>{icon("workflow")} Fluxo de confirmação</span><button type="button" data-run>Simular fluxo {icon("play")}</button></div>
       <ol class="flow-nodes"><li>{icon("user-round-plus")} Inscrição recebida</li><li>{icon("mail")} Confirmação preparada</li><li>{icon("bell")} Lembrete programado</li></ol>
       <progress max="3" value="0" aria-label="Progresso da simulação"></progress><p class="flow-status" role="status">Pronto para simular</p>
     </div>
+    </div>
   </article>
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Veja onde o público avançou.</h3><p>Compare os números de audiência e de vendas. Os dados abaixo são ilustrativos.</p>{link("Abrir dashboard de teste", DEMO, "text-link")}</div>
-    <div class="screen-stage results-stage">
+    <div class="screen-stage results-stage"><div class="screen-window">
       <div class="screen-toolbar"><span>{icon("chart-no-axes-combined")} Conversão por etapa</span><label><span class="visually-hidden">Métrica</span><select data-metric><option value="audience">Audiência</option><option value="sales">Vendas</option></select></label></div>
       <div class="demo-bars" aria-live="polite"></div>
+    </div>
     </div>
   </article>
 </div></div></section>
