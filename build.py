@@ -200,6 +200,17 @@ def pricing_section():
       <div class="price-grid">{cards_html}</div>
     </div></section>"""
 
+def problem_cards():
+    items = [
+        ("panels-top-left", "Inscrições dispersas", "Páginas, formulários e contatos acabam em lugares diferentes."),
+        ("repeat-2", "Tarefas repetidas", "Cada edição traz confirmações, lembretes e etapas para acompanhar."),
+        ("chart-no-axes-combined", "Pouca visibilidade", "Sem acompanhar o funil, fica difícil saber onde o público deixou de avançar."),
+    ]
+    return '<div class="problem-cards">' + ''.join(
+        f'<details class="problem-card" name="webinar-problems"><summary><span class="problem-icon">{icon(symbol)}</span><span class="problem-title">{title}{icon("plus")}</span></summary><p>{copy}</p></details>'
+        for symbol, title, copy in items
+    ) + '</div>'
+
 problem_title = "Organizar um webinar envolve mais do que preparar a apresentação."
 problem_words = " ".join(f'<span>{word}</span>' for word in problem_title.split())
 
@@ -212,10 +223,7 @@ home = f'''<section class="reference-hero" data-layout="0">
 </section>
 <section class="reference-ticker" aria-label="Etapas da operação">
 <div class="ticker-track"><div>✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div><div aria-hidden="true">✦ Páginas de inscrição　　✦ Webinars　　✦ Campanhas　　✦ Automações　　✦ Relatórios　　</div></div></section>
-<section class="section wrap reference-problem"><h2 class="scroll-headline">{problem_words}</h2>{cards([
-("panels-top-left","mint","Inscrições dispersas","Páginas, formulários e contatos acabam em lugares diferentes.",None),
-("workflow","lavender","Tarefas repetidas","Cada edição traz confirmações, lembretes e etapas para acompanhar.",None),
-("chart-no-axes-combined","gold","Pouca visibilidade","Sem acompanhar o funil, fica difícil saber onde o público deixou de avançar.",None)])}</section>
+<section class="section wrap reference-problem"><h2 class="scroll-headline">{problem_words}</h2>{problem_cards()}</section>
 {product_screens()}
 <section class="section wrap reference-impact"><div class="section-heading"><h2>Resultados que você pode medir.</h2><p>Dados de exemplo de um webinar.</p></div>
 <div class="impact-grid"><article><strong data-count="1250">1.250</strong><span>Inscrições</span></article><article><strong data-count="900">900</strong><span>Participantes</span></article><article><strong data-count="125">125</strong><span>Vendas</span></article></div></section>

@@ -576,3 +576,27 @@ progress { width: 100%; height: 7px; accent-color: var(--mint); }
 }
 .agent-layout .reference-problem .cards article { background: #101513; }
 .scroll-headline span { color: hsl(150 8% var(--word-light, 100%)); }
+
+.agent-layout .reference-problem { background: #050606; padding-block: clamp(48px, 7vw, 100px); }
+.reference-problem > .scroll-headline { max-width: 25ch; margin: 0 auto clamp(32px, 5vw, 68px); text-align: center; text-wrap: balance; }
+.problem-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+.problem-card { position: relative; min-width: 0; min-height: 278px; padding: 0 clamp(16px, 2.5vw, 32px) 26px; align-content: end; }
+.problem-card + .problem-card { border-left: 1px solid var(--line); }
+.problem-card summary { list-style: none; cursor: pointer; }
+.problem-card summary::-webkit-details-marker { display: none; }
+.problem-card summary::before { content: ""; position: absolute; inset: 0; }
+.problem-card summary:focus-visible { outline-offset: 5px; }
+.problem-icon { position: absolute; top: 25px; left: clamp(16px, 2.5vw, 32px); display: grid; place-items: center; width: 62px; height: 62px; color: var(--brand-cyan); background: #101a17; border: 1px solid #263d35; border-radius: 8px; pointer-events: none; }
+.problem-icon svg { width: 31px; height: 31px; }
+.problem-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 400 clamp(1.25rem, 2vw, 1.7rem)/1.15 var(--serif); }
+.problem-title svg { color: var(--muted); transition: transform .22s ease; }
+.problem-card[open] .problem-title svg { transform: rotate(45deg); color: var(--brand-cyan); }
+.problem-card p { padding-top: 12px; font-size: .88rem; animation: rise-in .28s both; }
+.problem-card:hover, .problem-card[open] { background: #0a100e; }
+@media (max-width: 700px) {
+  .problem-cards { grid-template-columns: 1fr; }
+  .problem-card { min-height: 146px; padding-top: 80px; }
+  .problem-card + .problem-card { border-left: 0; border-top: 1px solid var(--line); }
+  .problem-icon { top: 16px; width: 44px; height: 44px; }
+  .problem-icon svg { width: 23px; height: 23px; }
+}
