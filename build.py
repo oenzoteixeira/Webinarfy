@@ -85,22 +85,33 @@ def dashboard_preview():
     <div class="preview-panels"><div class="preview-revenue"><strong>Receita ao longo do tempo</strong><div class="bars" aria-hidden="true">{"".join(f'<b style="--size:{height}%"></b>' for height in [24,31,27,45,39,51,48,63,57,74,68,83,77,97])}</div></div>
     <div class="preview-attendance"><strong>Presença</strong><div class="ring"><span>72%</span></div></div></div></div></div></div>'''
 
-home = f'''<section class="hero"><div class="landscape-front" aria-hidden="true"></div><div class="wrap hero-content">
-  <span class="kicker">{icon("radio")} PLATAFORMA PARA WEBINARS</span>
-  <h1>Webinars do início<br> <em>ao resultado.</em></h1>
-  <p>Crie suas páginas de inscrição, organize campanhas e acompanhe o caminho do público da primeira visita à venda.</p>
-  <div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div>
-  {dashboard_preview()}
-</div>
-<div class="wrap product-strip" aria-label="Recursos principais">
-<span>{icon("clapperboard")} Webinars</span><span>{icon("panels-top-left")} Páginas</span><span>{icon("workflow")} Automações</span><span>{icon("chart-no-axes-combined")} Relatórios</span></div></section>
+def journey_demo():
+    stages = [
+        ("Inscrições", "user-round-plus", "Página de inscrição", "Quem visita a página pode se inscrever para receber os detalhes do webinar.", ["Página publicada", "Formulário enviado", "Inscrição confirmada"]),
+        ("Campanha", "workflow", "Fluxo de comunicação", "Organize os pontos de contato entre a inscrição e a apresentação.", ["Inscrição recebida", "Confirmação preparada", "Lembrete programado"]),
+        ("Resultados", "chart-no-axes-combined", "Funil do webinar", "Compare as etapas para descobrir onde os participantes avançaram.", ["1.250 inscritos", "900 participantes", "125 vendas"]),
+    ]
+    tabs, panels = [], []
+    for index, (label, symbol, title, copy, events) in enumerate(stages):
+        tabs.append(f'<button type="button" role="tab" id="journey-tab-{index}" aria-controls="journey-panel-{index}" aria-selected="{str(index == 0).lower()}" tabindex="{0 if index == 0 else -1}">{icon(symbol)} {label}</button>')
+        rows = "".join(f'<li style="--step:{i}">{icon("check")} {event}</li>' for i, event in enumerate(events))
+        panels.append(f'<div class="journey-panel" role="tabpanel" id="journey-panel-{index}" aria-labelledby="journey-tab-{index}" tabindex="0"{" hidden" if index else ""}><h2>{title}</h2><p>{copy}</p><ol>{rows}</ol></div>')
+    return f'<div class="journey"><div class="journey-head"><span>{icon("radio")} Fluxo do webinar</span><small>DEMONSTRAÇÃO</small></div><div class="journey-tabs" role="tablist" aria-label="Etapas do webinar">{"".join(tabs)}</div>{"".join(panels)}</div>'
+
+home = f'''<section class="motion-hero"><div class="wrap motion-layout">
+<div class="motion-copy"><span class="kicker">PLATAFORMA PARA WEBINARS</span>
+<h1>Do primeiro clique<br> <em>à próxima venda.</em></h1>
+<p>Organize inscrições, campanhas e resultados dos seus webinars em um só lugar.</p>
+<div class="actions">{link("Explorar a plataforma","plataforma.html")}{link("Abrir demo",DEMO,"button ghost")}</div></div>
+{journey_demo()}
+</div></section>
 <section class="section wrap home-solutions"><div class="section-heading"><span class="kicker">SOLUÇÕES</span><h2>Uma plataforma.<br>Vários tipos de webinar.</h2></div>{cards([
 ("rocket","gold","Lançamentos","Apresente uma oferta e acompanhe quantas pessoas avançam até a venda.","solucoes.html#lancamentos"),
 ("graduation-cap","mint","Aulas e masterclasses","Organize inscrições e avalie o comparecimento nas suas aulas online.","solucoes.html#aulas"),
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
 <section class="section wrap"><div class="section-heading"><span class="kicker">RECURSOS</span><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
 <section class="section process"><div class="wrap process-grid"><div class="section-heading"><span class="kicker">COMO FUNCIONA</span><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-{cta()}'''
+<section class="section wrap home-faq"><div class="section-heading"><span class="kicker">DÚVIDAS</span><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
 <section class="section wrap">{dashboard_preview()}</section>
