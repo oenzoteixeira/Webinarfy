@@ -101,8 +101,9 @@ def journey_demo():
 
 def product_screens():
     return f"""
-<section class="section wrap product-screens" id="por-dentro">
+<section class="section product-band" id="por-dentro"><div class="wrap product-screens">
   <div class="section-heading"><h2>Organize o webinar, automatize o fluxo e acompanhe os resultados.</h2></div>
+  <div class="product-grid">
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Monte a página do evento.</h3><p>Mostre o tema, a data e o que a pessoa vai aprender. Veja como a página aparece em diferentes tamanhos de tela.</p>{link("Conhecer páginas", "recursos.html#paginas", "text-link")}</div>
     <div class="screen-stage signup-stage">
@@ -125,7 +126,7 @@ def product_screens():
       <div class="demo-bars" aria-live="polite"></div>
     </div>
   </article>
-</section>
+</div></div></section>
 """
 
 def example_carousel():
