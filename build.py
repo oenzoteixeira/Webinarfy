@@ -8,6 +8,7 @@ PAGES = [
     ("recursos", "Recursos"),
     ("solucoes", "Soluções"),
     ("sobre", "Sobre"),
+    ("integracoes", "Integrações"),
     ("faq", "FAQ"),
 ]
 
@@ -136,6 +137,29 @@ def example_carousel():
     slides = "".join(f'<article class="example-slide"{" hidden" if i else ""}><div class="example-image">{icon(symbol)}</div><div class="example-content"><h3>{title}</h3><p>{copy}</p>{link("Ver aplicação", href, "text-link")}</div></article>' for i,(title,copy,symbol,href) in enumerate(examples))
     return f'<section class="section wrap examples"><div class="section-heading"><h2>Webinars na prática.</h2></div>{slides}<div class="slide-controls"><button type="button" data-slide="-1" aria-label="Exemplo anterior">{icon("arrow-left")}</button><span role="status" class="slide-position">1 / 3</span><button type="button" data-slide="1" aria-label="Próximo exemplo">{icon("arrow-right")}</button></div></section>'
 
+def integration_card(symbol, title, description, variant=""):
+    return f'<article class="integration-card {variant}"><div class="integration-icon">{icon(symbol)}</div><div><h3>{title}</h3><p>{description}</p></div></article>'
+
+integrations_home = f"""<section class="section integration-showcase" id="integracoes">
+<div class="wrap integration-grid">
+  <div><h2>Conecte seu webinar ao WhatsApp.</h2><p>Organize os grupos da sua campanha e mantenha a comunicação com o público no mesmo lugar em que você planeja o evento.</p>
+  {link("Ver todas as integrações", "integracoes.html", "button integration-cta")}</div>
+  <div class="integration-stack">
+    {integration_card("message-circle", "WhatsApp", "Comunicação com o público", "integration-primary")}
+    {integration_card("users-round", "Grupos de WhatsApp", "Grupos vinculados à campanha")}
+    {integration_card("workflow", "Fluxos de campanha", "Etapas da comunicação do webinar")}
+  </div>
+</div></section>"""
+
+integrations = subhero("Integrações", "Integrações da Webinarfy.", "Conheça como o WhatsApp se encaixa na comunicação do seu webinar.") + f"""
+<section class="section wrap integrations-directory">
+<div class="integration-grid"><div><h2>WhatsApp</h2><p>Organize os grupos usados na divulgação do evento e planeje as etapas da comunicação com quem se inscreveu.</p>{link("Conhecer automações", "recursos.html#automacoes", "text-link")}</div>
+<div class="integration-stack">
+  {integration_card("users-round", "Grupos da campanha", "Organize os grupos de WhatsApp de cada evento.")}
+  {integration_card("calendar-days", "Comunicação do evento", "Planeje confirmações e lembretes na jornada do público.")}
+</div></div></section>
+{cta()}"""
+
 home = f'''<section class="reference-hero" data-layout="0">
 <div class="reference-intro"><h1>Transforme seus webinars em<br>novas oportunidades</h1>
 <p>Organize inscrições, campanhas e resultados em um só lugar.<br>Acompanhe a jornada do público da primeira visita à venda.</p>
@@ -158,7 +182,7 @@ home = f'''<section class="reference-hero" data-layout="0">
 ("presentation","lavender","Demonstrações de produto","Mostre seu produto na prática e acompanhe o interesse do público.","solucoes.html#demonstracoes")])}</section>
 <section class="section wrap"><div class="section-heading"><h2>O webinar é só<br>uma parte da jornada.</h2><p>Da inscrição à análise, veja o que você pode organizar na Webinarfy.</p></div>{cards(features)}</section>
 <section class="section process"><div class="wrap process-grid"><div class="section-heading"><h2>Da primeira visita<br>à próxima edição.</h2><p>Planeje o evento, acompanhe o público e use os dados para decidir o que ajustar no próximo webinar.</p>{link("Ver como funciona","plataforma.html","text-link")}</div>{step_list()}</div></section>
-{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
+{integrations_home}{example_carousel()}<section class="section wrap home-faq" id="perguntas"><div class="section-heading"><h2>Antes do primeiro webinar.</h2></div><div class="faq-list"><details><summary>O que posso explorar na demo? {icon("plus")}</summary><p>O funil de conversão, os indicadores de audiência e os filtros de período, com dados de exemplo.</p></details><details><summary>Para quem é a Webinarfy? {icon("plus")}</summary><p>Para quem organiza lançamentos, aulas e demonstrações de produto pela internet.</p></details></div>{link("Ver todas as perguntas","faq.html","text-link")}</section>{cta()}'''
 
 platform = subhero("Plataforma","Uma plataforma para<br><em>o ciclo do webinar.</em>","Centralize o trabalho de preparar a página de inscrição, organizar a comunicação e acompanhar os resultados.") + f'''
 <section class="section wrap">{dashboard_preview()}</section>
@@ -199,6 +223,7 @@ content = {
     "recursos": ("Recursos", "Explore webinars, páginas, testes A/B, automações e relatórios na Webinarfy.", resources),
     "solucoes": ("Soluções", "Conheça aplicações da Webinarfy para lançamentos, aulas e demonstrações de produtos.", solutions),
     "sobre": ("Sobre", "Conheça a Webinarfy e a proposta por trás da sua plataforma de webinars.", about),
+    "integracoes": ("Integrações", "Conheça a integração da Webinarfy com o WhatsApp.", integrations),
     "faq": ("Perguntas frequentes", "Tire dúvidas sobre a Webinarfy e explore a dashboard de demonstração.", faq),
 }
 for slug, (title, description, body) in content.items():
