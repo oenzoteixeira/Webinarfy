@@ -170,3 +170,16 @@ if (scrollHeadline) {
   motionPreference.addEventListener("change", queueHeadline);
   queueHeadline();
 }
+
+const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+document.querySelectorAll(".problem-card").forEach(card => {
+  card.addEventListener("pointerenter", event => {
+    if (canHover.matches && event.pointerType === "mouse") card.open = true;
+  });
+  card.addEventListener("pointerleave", event => {
+    if (canHover.matches && event.pointerType === "mouse") card.open = false;
+  });
+  card.querySelector("summary").addEventListener("click", event => {
+    if (canHover.matches && event.pointerType === "mouse") event.preventDefault();
+  });
+});
