@@ -193,3 +193,22 @@ problemCards.forEach(card => {
     activateProblem(button.getAttribute("aria-expanded") === "true" ? null : card);
   });
 });
+
+const pilotVideo = document.querySelector('.pilot-video');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (pilotVideo && 'IntersectionObserver' in window) {
+  let visible = false;
+  function syncPilotPlayback() {
+    if (visible && !document.hidden && !reducedMotion.matches) {
+      pilotVideo.play().catch(() => {});
+    } else {
+      pilotVideo.pause();
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPilotPlayback();
+  }, { threshold: 0.25 }).observe(pilotVideo);
+  document.addEventListener('visibilitychange', syncPilotPlayback);
+  reducedMotion.addEventListener('change', syncPilotPlayback);
+}
