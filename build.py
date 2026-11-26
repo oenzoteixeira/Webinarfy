@@ -114,11 +114,8 @@ def product_screens():
   </article>
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Acompanhe cada ação do fluxo.</h3><p>Conecte as etapas de confirmação e lembrete em uma sequência de comunicação.</p><ul class="product-points"><li>Confirmação de inscrição</li><li>Fluxos de comunicação</li><li>Lembretes do webinar</li></ul>{link("Conhecer automações", "recursos.html#automacoes", "text-link")}</div>
-    <div class="screen-stage flow-stage"><div class="screen-window">
-      <div class="screen-toolbar"><span>{icon("workflow")} Fluxo de confirmação</span><button type="button" data-run>Simular fluxo {icon("play")}</button></div>
-      <ol class="flow-nodes"><li>{icon("user-round-plus")} Inscrição recebida</li><li>{icon("mail")} Confirmação preparada</li><li>{icon("bell")} Lembrete programado</li></ol>
-      <progress max="3" value="0" aria-label="Progresso da simulação"></progress><p class="flow-status" role="status">Pronto para simular</p>
-    </div>
+    <div class="screen-stage flow-stage">
+      <video class="pilot-video" controls playsinline preload="metadata" aria-label="Piloto automático da Webinarfy" src="assets/piloto-automatico.mp4"></video>
     </div>
   </article>
   <article class="screen-showcase">
@@ -167,35 +164,11 @@ def capability_nodes(items, variant):
         f'<span>{icon(symbol)}{label}</span>' for symbol, label in items
     ) + '</div>'
 
-def registration_motion():
-    return f"""<div class="registration-motion">
-      <div class="registration-scene registration-page">
-        <div class="registration-heading">{icon("panels-top-left")} Página do evento<span></span></div>
-        <div class="registration-page-body"><div class="registration-cover">{icon("play")}</div>
-        <div class="registration-lines"><b></b><b></b><b></b></div></div>
-        <div class="registration-cta">Reservar meu lugar {icon("arrow-right")}</div>
-      </div>
-      <div class="registration-scene registration-form">
-        <div class="registration-heading">{icon("list")} Formulário</div>
-        <div class="registration-field"><small>Nome</small><div><span class="registration-typed">Ana Silva</span></div></div>
-        <div class="registration-field"><small>E-mail</small><div><span class="registration-typed">ana@exemplo.com</span></div></div>
-        <div class="registration-submit">{icon("check")} Inscrição enviada</div>
-      </div>
-      <div class="registration-scene registration-contacts">
-        <div class="registration-heading">{icon("users-round")} Inscritos <span class="registration-count">+1</span></div>
-        <div class="registration-contact"><span class="registration-avatar">JP</span><div><b>João Pedro</b><small>Inscrição confirmada</small></div>{icon("check")}</div>
-        <div class="registration-contact registration-new"><span class="registration-avatar">AS</span><div><b>Ana Silva</b><small>Acabou de se inscrever</small></div>{icon("check")}</div>
-        <div class="registration-contact"><span class="registration-avatar">MC</span><div><b>Maria Costa</b><small>Inscrição confirmada</small></div>{icon("check")}</div>
-      </div>
-      <div class="registration-cursor">{icon("mouse-pointer-2")}</div>
-      <div class="registration-steps"><span>Página</span><i></i><span>Formulário</span><i></i><span>Inscritos</span></div>
-    </div>"""
-
 integrations_home = f"""<section class="section capability-section" aria-labelledby="capabilities-title">
 <div class="wrap capability-wrap">
   <h2 id="capabilities-title">Recursos para seus webinars</h2>
   <div class="capability-grid">
-    {capability_card("Páginas de inscrição", "Apresente seu evento e reúna as inscrições em um só lugar.", registration_motion())}
+    {capability_card("Páginas de inscrição", "Apresente seu evento e reúna as inscrições em um só lugar.", capability_nodes([("panels-top-left", "Página do evento"), ("list", "Formulário"), ("users-round", "Inscritos")], "node-stack"))}
     {capability_card("Fluxos de campanha", "Estruture a comunicação da confirmação ao lembrete.", capability_nodes([("user-round-plus", "Inscrição recebida"), ("mail", "Confirmação"), ("bell", "Lembrete")], "node-flow"))}
     {capability_card("Gestão de webinars", "Organize o conteúdo e acompanhe o andamento de cada edição.", capability_nodes([("clapperboard", "Webinar"), ("video", "Conteúdo"), ("calendar-days", "Programação")], "node-list"))}
     {capability_card("Relatórios e conversão", "Compare inscrições, presença e vendas para entender onde o público avançou.", capability_nodes([("users-round", "Inscrições"), ("play", "Presença"), ("shopping-bag", "Vendas")], "node-report"))}
