@@ -193,3 +193,13 @@ problemCards.forEach(card => {
     activateProblem(button.getAttribute("aria-expanded") === "true" ? null : card);
   });
 });
+
+const registrationMotions = document.querySelectorAll(".registration-motion");
+if ("IntersectionObserver" in window) {
+  const visibility = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle("motion-visible", entry.isIntersecting));
+  }, { threshold: .2 });
+  registrationMotions.forEach(motion => visibility.observe(motion));
+} else {
+  registrationMotions.forEach(motion => motion.classList.add("motion-visible"));
+}
