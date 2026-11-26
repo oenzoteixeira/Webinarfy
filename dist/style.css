@@ -788,3 +788,24 @@ body:not(.agent-layout) .subhero { padding-top: clamp(42px, 6vw, 82px); }
 }
 .pilot-stage { width: 100%; min-width: 0; }
 .pilot-video { width: 100%; }
+
+.product-band .screen-showcase:nth-of-type(2) {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(45px, 6vw, 90px);
+  color: #edf5f1;
+}
+.product-band .screen-showcase:nth-of-type(2)::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: #000;
+  z-index: -1;
+}
+.product-band .screen-showcase:nth-of-type(2) .screen-copy h3,
+.product-band .screen-showcase:nth-of-type(2) .screen-copy p,
+.product-band .screen-showcase:nth-of-type(2) .product-points,
+.product-band .screen-showcase:nth-of-type(2) .product-points li::before {
+  color: #edf5f1;
+}
+.product-band .screen-showcase:nth-of-type(2) .text-link { color: #9fd8c8; }
