@@ -115,7 +115,7 @@ def product_screens():
   <article class="screen-showcase">
     <div class="screen-copy"><h3>Acompanhe cada ação do fluxo.</h3><p>Conecte as etapas de confirmação e lembrete em uma sequência de comunicação.</p><ul class="product-points"><li>Confirmação de inscrição</li><li>Fluxos de comunicação</li><li>Lembretes do webinar</li></ul>{link("Conhecer automações", "recursos.html#automacoes", "text-link")}</div>
     <div class="pilot-stage">
-      <video class="pilot-video" controls muted loop playsinline preload="none" aria-label="Piloto automático da Webinarfy" src="assets/piloto-automatico.mp4"></video>
+      <video class="pilot-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="assets/piloto-automatico.mp4"></video>
     </div>
   </article>
   <article class="screen-showcase">
