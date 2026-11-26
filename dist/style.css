@@ -809,3 +809,9 @@ body:not(.agent-layout) .subhero { padding-top: clamp(42px, 6vw, 82px); }
   color: #edf5f1;
 }
 .product-band .screen-showcase:nth-of-type(2) .text-link { color: #9fd8c8; }
+
+.pilot-stage {
+  border: 1px solid #464b49;
+  border-radius: 12px;
+  overflow: hidden;
+}
