@@ -843,7 +843,7 @@ body:not(.agent-layout) .subhero { padding-top: clamp(42px, 6vw, 82px); }
 
 @media (min-width: 1440px) {
   .agent-layout main .wrap {
-    width: min(1760px, calc(100% - clamp(96px, 8vw, 192px)));
+    width: min(1480px, calc(100% - 14vw));
   }
-  .product-band .pilot-stage { max-width: 880px; }
+  .product-band .pilot-stage { max-width: 760px; }
 }
