@@ -840,3 +840,10 @@ body:not(.agent-layout) .subhero { padding-top: clamp(42px, 6vw, 82px); }
   margin-bottom: 30px;
 }
 .product-band .screen-copy .text-link { font-size: 1.05rem; }
+
+@media (min-width: 1440px) {
+  .agent-layout main .wrap {
+    width: min(1760px, calc(100% - clamp(96px, 8vw, 192px)));
+  }
+  .product-band .pilot-stage { max-width: 880px; }
+}
