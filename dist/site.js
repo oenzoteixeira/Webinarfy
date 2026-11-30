@@ -180,35 +180,164 @@ function activateProblem(activeCard) {
   });
 }
 
+// Hover só em computador com mouse. No celular, o toque no card abre e fecha.
+const canHover = matchMedia("(hover: hover) and (pointer: fine)");
 problemCards.forEach(card => {
   const button = card.querySelector(".problem-toggle");
-  card.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") activateProblem(card);
-  });
-  card.addEventListener("pointerleave", event => {
-    if (event.pointerType === "mouse") activateProblem(null);
-  });
-  button.addEventListener("click", event => {
-    if (event.pointerType === "mouse" && card.matches(":hover")) return;
+  card.addEventListener("mouseenter", () => { if (canHover.matches) activateProblem(card); });
+  card.addEventListener("mouseleave", () => { if (canHover.matches) activateProblem(null); });
+  // O clique é ouvido no card inteiro (o toque no botão e o teclado também chegam aqui).
+  card.addEventListener("click", () => {
+    if (canHover.matches && card.matches(":hover")) return activateProblem(card);
     activateProblem(button.getAttribute("aria-expanded") === "true" ? null : card);
   });
 });
 
-const pilotVideo = document.querySelector('.pilot-video');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (pilotVideo && 'IntersectionObserver' in window) {
+const pilotVideo = document.querySelector(".pilot-video");
+const pilotPlay = document.querySelector(".pilot-play");
+if (pilotVideo) {
+  pilotVideo.muted = true;
   let visible = false;
-  function syncPilotPlayback() {
-    if (visible && !document.hidden && !reducedMotion.matches) {
-      pilotVideo.play().catch(() => {});
-    } else {
-      pilotVideo.pause();
+  let loading = null;
+
+  // O Safari do iPhone só toca vídeo se o servidor aceitar pedidos parciais (HTTP 206).
+  // Como a hospedagem não aceita, baixamos o arquivo e tocamos a partir da memória.
+  const load = () => loading ||= fetch(pilotVideo.dataset.src)
+    .then((response) => {
+      if (!response.ok) throw new Error(response.status);
+      return response.blob();
+    })
+    .then((blob) => { pilotVideo.src = URL.createObjectURL(new Blob([blob], { type: "video/mp4" })); })
+    .catch(() => { pilotVideo.src = pilotVideo.dataset.src; });
+
+  const play = () => pilotVideo.play()?.catch((error) => {
+    // Mostra o botão se o celular bloquear o play automático (ex.: modo pouca energia).
+    if (pilotPlay && error.name === "NotAllowedError") pilotPlay.hidden = false;
+  });
+  const sync = () => {
+    if (visible && !document.hidden) load().then(() => { if (visible) play(); });
+    else pilotVideo.pause();
+  };
+  // No toque, o play precisa acontecer na hora, sem esperar o download.
+  const tap = () => { if (pilotVideo.src) play(); else load().then(play); };
+
+  pilotVideo.addEventListener("playing", () => { if (pilotPlay) pilotPlay.hidden = true; });
+  pilotPlay?.addEventListener("click", tap);
+  pilotVideo.addEventListener("click", tap);
+  document.addEventListener("visibilitychange", sync);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: "800px 0px" }).observe(pilotVideo);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.2 }).observe(pilotVideo);
+  } else {
+    visible = true;
+    sync();
+  }
+}
+
+/* Marca em caracteres: a palavra é desenhada por uma grade de caracteres.
+   Onde o mouse (ou o dedo) passa, os caracteres acendem e embaralham. */
+document.querySelectorAll("canvas[data-glyph-text]").forEach((canvas) => {
+  const ctx = canvas.getContext("2d");
+  const text = canvas.dataset.glyphText;
+  const box = canvas.parentElement;
+  const host = box.closest(".closing") || box;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CHARS = "01<>/\\|[]{}=+*#%$@&?!:;~^";
+  const pick = () => CHARS[(Math.random() * CHARS.length) | 0];
+  let cols = 0, rows = 0, cell = 0, cells = [], w = 0, h = 0, dpr = 1;
+  let pointer = null, visible = false, raf = 0;
+
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = box.clientWidth; h = box.clientHeight;
+    if (!w || !h) return;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    cell = w < 640 ? 5 : 7;
+    cols = Math.ceil(w / cell); rows = Math.ceil(h / cell);
+    // Desenha a palavra numa tela pequena e mede quanto de cada célula ela cobre.
+    const off = document.createElement("canvas");
+    off.width = cols; off.height = rows;
+    const o = off.getContext("2d");
+    const family = getComputedStyle(document.querySelector(".closing h2") || document.body).fontFamily;
+    let size = rows * 0.7;
+    o.font = `400 ${size}px ${family}`;
+    const fit = (cols * 0.98) / o.measureText(text).width;
+    size = Math.min(size, size * fit);
+    o.font = `400 ${size}px ${family}`;
+    o.textAlign = "center"; o.textBaseline = "alphabetic";
+    o.fillStyle = "#fff";
+    o.textBaseline = "middle";
+    o.fillText(text, cols / 2, rows * 0.55);
+    const data = o.getImageData(0, 0, cols, rows).data;
+    cells = Array.from({ length: cols * rows }, (_, i) => ({
+      base: data[i * 4 + 3] / 255, glow: 0, ch: pick(),
+    }));
+    draw();
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = `600 ${cell * 1.05}px ui-monospace, Menlo, monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+      const x = (i % cols) * cell + cell / 2, y = ((i / cols) | 0) * cell + cell / 2;
+      if (c.glow > 0.02) {
+        ctx.fillStyle = `rgba(148,239,206,${Math.min(1, 0.2 + c.glow) * (c.base > 0.08 ? 1 : 0.35)})`;
+        ctx.fillText(c.ch, x, y);
+      } else if (c.base > 0.08) {
+        ctx.fillStyle = `rgba(218,230,225,${0.05 + c.base * 0.26})`;
+        ctx.fillText(c.ch, x, y);
+      } else {
+        ctx.fillStyle = "rgba(218,230,225,.045)";
+        ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+      }
     }
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncPilotPlayback();
-  }, { threshold: 0.25 }).observe(pilotVideo);
-  document.addEventListener('visibilitychange', syncPilotPlayback);
-  reducedMotion.addEventListener('change', syncPilotPlayback);
-}
+
+  function tick() {
+    raf = 0;
+    let active = false;
+    if (pointer) {
+      const R = Math.max(5, Math.round(60 / cell));
+      const px = (pointer[0] / cell) | 0, py = (pointer[1] / cell) | 0;
+      for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+        const cx = px + x, cy = py + y;
+        if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) continue;
+        const d = Math.hypot(x, y) / R;
+        if (d > 1) continue;
+        const c = cells[cy * cols + cx];
+        c.glow = Math.max(c.glow, 1 - d);
+        if (Math.random() < 0.5) c.ch = pick();
+      }
+    }
+    for (const c of cells) {
+      if (c.glow > 0.02) { c.glow *= 0.9; active = true; if (Math.random() < 0.15) c.ch = pick(); }
+      else if (c.base > 0.08 && Math.random() < 0.004) c.ch = pick();
+    }
+    draw();
+    if (visible) raf = requestAnimationFrame(tick);
+  }
+
+  const start = () => { if (!raf && !still && visible) raf = requestAnimationFrame(tick); };
+  const move = (e) => {
+    const r = canvas.getBoundingClientRect();
+    pointer = [e.clientX - r.left, e.clientY - r.top];
+    if (still) { pointer = null; return; }
+    start();
+  };
+  host.addEventListener("pointermove", move);
+  host.addEventListener("pointerdown", move);
+  host.addEventListener("pointerleave", () => { pointer = null; });
+  host.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") pointer = null; });
+  host.addEventListener("pointercancel", () => { pointer = null; });
+
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) start(); else { cancelAnimationFrame(raf); raf = 0; }
+  }).observe(host);
+  new ResizeObserver(build).observe(box);
+  (document.fonts?.ready || Promise.resolve()).then(build);
+});
